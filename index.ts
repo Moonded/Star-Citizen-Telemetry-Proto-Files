@@ -37,9 +37,9 @@ let markdown = "```diff\n";
 
 diff.forEach((part) => {
   if (part.added) {
-    markdown += `+${part.value}`;
+    markdown += `+${part.value} `;
   } else if (part.removed) {
-    markdown += `-${part.value}`;
+    markdown += `-${part.value} `;
   } else {
     markdown += part.value;
   }

@@ -9,25 +9,8 @@
  // What it is: the protobuf schema of the game's telemetry gRPC API (GameTelemetryService),
  // including the telemetry frame messages it streams.
  //
- // Compatible with: StarCitizen.exe file version 
--4
-+5
- .
--1
- 0.20
--1
-+3
- .
-+25
- 4
--8
-+6
- 0
--85
-  (
--LIVE
-+PTU
- ).
+-// Compatible with: StarCitizen.exe file version 4.10.201.48085 (LIVE).
++// Compatible with: StarCitizen.exe file version 5.0.203.25460 (PTU).
  // Other game versions may add, remove or change fields.
  //
  // Source: reconstructed from the descriptors embedded in StarCitizen.exe:
@@ -51,18 +34,14 @@
    VEHICLE_TYPE_BOAT = 4;
  }
  
- enum 
-+VehicleMasterMode {
-+  VEHICLE_M
- A
-+STER_MODE_UNSPECIFIED = 0;
++enum VehicleMasterMode {
++  VEHICLE_MASTER_MODE_UNSPECIFIED = 0;
 +  VEHICLE_MASTER_MODE_NAVIGATION = 1;
 +  VEHICLE_MASTER_MODE_SCM = 2;
 +  VEHICLE_MASTER_MODE_STEALTH = 3;
 +}
 +
-+enum A
- ctorLocomotionState {
+ enum ActorLocomotionState {
    ACTOR_LOCOMOTION_STATE_UNSPECIFIED = 0;
    ACTOR_LOCOMOTION_STATE_ON_FOOT = 1;
    ACTOR_LOCOMOTION_STATE_EVA = 2;
@@ -76,11 +55,7 @@
    ACTOR_CREW_ROLE_CREW = 3;
  }
  
-+enu
- m
-+ ActorOp
- e
-+ratorMode {
++enum ActorOperatorMode {
 +  ACTOR_OPERATOR_MODE_UNSPECIFIED = 0;
 +  ACTOR_OPERATOR_MODE_INACTIVE = 1;
 +  ACTOR_OPERATOR_MODE_FLIGHT = 2;
@@ -92,9 +67,7 @@
 +  ACTOR_OPERATOR_MODE_QUANTUM_NAVIGATION = 8;
 +  ACTOR_OPERATOR_MODE_REFUEL = 9;
 +  ACTOR_OPERATOR_MODE_SALVAGE = 11;
-+  re
- s
-+erved 10;
++  reserved 10;
 +}
 +
 +enum QuantumTravelState {
@@ -108,9 +81,7 @@
 +
 +enum GameState { GAME_STATE_UNSPECIFIED = 0; GAME_STATE_FRONT_END = 1; GAME_STATE_LOADING = 2; GAME_STATE_IN_GAME = 3; }
 +
-+enum TriggerGameActionStatu
- s
-+ {
++enum TriggerGameActionStatus {
 +  TRIGGER_GAME_ACTION_STATUS_UNSPECIFIED = 0;
 +  TRIGGER_GAME_ACTION_STATUS_OK = 1;
 +  TRIGGER_GAME_ACTION_STATUS_UNKNOWN_ACTION = 2;
@@ -121,8 +92,7 @@
 +  TRIGGER_GAME_ACTION_STATUS_FILTERED = 7;
 +}
 +
-+mess
- age Availability { bool enabled = 1; bool active = 2; }
+ message Availability { bool enabled = 1; bool active = 2; }
  message Gauge { float current = 1; float max = 2; }
  
  message VehicleDoorState {
@@ -170,14 +140,12 @@
  message VehicleFlightInstruments {
    float speed = 1;
    float hydrogen_fuel = 2;
-   
-+optional 
- float quantum_fuel = 3;
+-  float quantum_fuel = 3;
++  optional float quantum_fuel = 3;
    optional Gauge g_meter = 4;
    VehicleThrusterBoost boost = 5;
-   
-+optional 
- float altitude = 6;
+-  float altitude = 6;
++  optional float altitude = 6;
    float radar_altitude = 7;
    float vertical_speed_indicator = 8;
    float atmospheric_density = 9;
@@ -220,26 +188,11 @@
    AnnunciatorState misl = 10;
  }
  
- message VehicleS
-+hields { floa
- t
-+ level = 1; repe
- ate
-+d
-  
-+float faces = 2; }
-+message VehicleMasterModeState 
- {
-+ VehicleMasterMode mode = 1; bool spooled = 2; }
- 
++message VehicleShields { float level = 1; repeated float faces = 2; }
++message VehicleMasterModeState { VehicleMasterMode mode = 1; bool spooled = 2; }
 +
-+message
-  
-+VehicleState
-  
-+{
-+  
- string name = 1;
+ message VehicleState {
+   string name = 1;
    string class_name = 2;
    string manufacturer = 3;
    VehicleType type = 4;
@@ -312,33 +265,16 @@
    reserved 1;
  }
  
- message 
-+LocationName { string id = 1; string display_name = 2; }
++message LocationName { string id = 1; string display_name = 2; }
 +
-+message 
- Actor
-+Location {
++message ActorLocation {
 +  repeated LocationName hierarchy = 1;
 +  optional LocationName jurisdiction = 2;
 +  bool armistice_zone = 3;
 +}
 +
-+message 
- V
-+eh
- i
-+cleQuan
- t
-+umTr
- a
-+ve
- l
-+ {
-+  QuantumTravelState 
- s
-+tate
-  
-+= 1;
++message VehicleQuantumTravel {
++  QuantumTravelState state = 1;
 +  float spool_ratio = 2;
 +  float calibration_ratio = 3;
 +  optional LocationName destination = 4;
@@ -346,8 +282,7 @@
 +  optional double remaining_distance_m = 6;
 +}
 +
-+message ActorVitals 
- {
+ message ActorVitals {
    Gauge health = 1;
    Gauge oxygen = 2;
    Gauge hunger = 3;
@@ -366,8 +301,7 @@
    bool breathable_atmosphere = 3;
  }
  
- message 
-+ContractObjective { string text = 1; }
++message ContractObjective { string text = 1; }
 +
 +message ContractDetails {
 +  string contract_id = 1;
@@ -379,12 +313,9 @@
 +  optional int64 ends_at_unix_ms = 7;
 +}
 +
-+message 
- Actor
-+Contract { uint32 revision = 1; optional ContractDetails details = 2; }
++message ActorContract { uint32 revision = 1; optional ContractDetails details = 2; }
 +
-+message Actor
- State {
+ message ActorState {
    ActorLocomotionState locomotion = 1;
    ActorCrewRole crew_role = 2;
    string seat_name = 3;
@@ -398,8 +329,7 @@
  
  message ActorFrame { ActorVitals vitals = 1; ActorState state = 2; ActorEnvironment environment = 3; }
  message TurretFrame { bool light_amplification = 1; }
- message 
-+FrameHeader { uint64 sequence = 1; int64 game_time_unix_ms = 2; }
++message FrameHeader { uint64 sequence = 1; int64 game_time_unix_ms = 2; }
 +message VideoMemory { uint32 used_mb = 1; uint32 budget_mb = 2; }
 +
 +message NetworkStats {
@@ -438,63 +368,31 @@
 +  reserved 4;
 +}
 +
-+message 
- TelemetryStreamRequest {}
+ message TelemetryStreamRequest {}
  
  message TelemetryStreamResponse {
-   
-+FrameHeader header = 1;
-+  
- VehicleFrame vehicle = 3;
++  FrameHeader header = 1;
+   VehicleFrame vehicle = 3;
    WeaponsFrame weapons = 4;
    EventsFrame events = 5;
    ActorFrame actor = 6;
    ForceFeedbackFrame force_feedback = 7;
    TurretFrame turret = 8;
-   
-+GameF
- r
-+am
- e
-+ game = 9;
-+  re
- served 
-+2;
-+}
-+
-+message TriggerGameActionRequest { string action_name = 
- 1
--,
-+;
-  
-+optional uint3
- 2
-+ hold_ms = 2
- ;
-+ }
- 
-+message TriggerGameActionResponse { TriggerGameActionStatus status = 1; string message = 2; 
+-  reserved 1, 2;
++  GameFrame game = 9;
++  reserved 2;
  }
-+message ListTriggerableActionsRequest {}
  
-+me
- s
-+sag
- e
-+ T
- r
-+iggerableAction { string action_name = 1; string category = 2; bool holdable = 3; }
+-service GameTelemetryService { rpc TelemetryStream(TelemetryStreamRequest) returns (stream TelemetryStreamResponse); }
++message TriggerGameActionRequest { string action_name = 1; optional uint32 hold_ms = 2; }
++message TriggerGameActionResponse { TriggerGameActionStatus status = 1; string message = 2; }
++message ListTriggerableActionsRequest {}
++message TriggerableAction { string action_name = 1; string category = 2; bool holdable = 3; }
 +message ListTriggerableActionsResponse { repeated TriggerableAction actions = 1; }
 +
-+ser
- vice GameTelemetryService {
-+
-  
-+ 
- rpc TelemetryStream(TelemetryStreamRequest) returns (stream TelemetryStreamResponse);
-+
-  
-+ rpc TriggerGameAction(TriggerGameActionRequest) returns (TriggerGameActionResponse);
++service GameTelemetryService {
++  rpc TelemetryStream(TelemetryStreamRequest) returns (stream TelemetryStreamResponse);
++  rpc TriggerGameAction(TriggerGameActionRequest) returns (TriggerGameActionResponse);
 +  rpc ListTriggerableActions(ListTriggerableActionsRequest) returns (ListTriggerableActionsResponse);
- }
++}
 ```

@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { diffChars } from "diff";
+import { diffLines } from "diff";
 
 const protoFiles = fs.readdirSync("./proto");
 
@@ -31,7 +31,7 @@ function compare(v1: any, v2: any) {
 
 data.sort(compare);
 
-const diff = diffChars(data[0]!.filedata, data[1]!.filedata);
+const diff = diffLines(data[0]!.filedata, data[1]!.filedata);
 
 let markdown = "# File Diff\n\n";
 markdown += "```diff\n";

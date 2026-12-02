@@ -33,18 +33,21 @@ data.sort(compare);
 
 const diff = diffChars(data[0]!.filedata, data[1]!.filedata);
 
-let markdown = "```diff\n";
+let markdown = "# File Diff\n\n";
+markdown += "```diff\n";
 
 diff.forEach((part) => {
-  if (part.added) {
-    markdown += `+ ${part.value} `;
-  } else if (part.removed) {
-    markdown += `- ${part.value} `;
-  } else {
-    markdown += part.value;
-  }
+  const prefix = part.added ? "+" : part.removed ? "-" : " ";
+
+  const lines = part.value.split("\n");
+
+  lines.forEach((line, index) => {
+    if (index < lines.length - 1 || line !== "") {
+      markdown += prefix + line + "\n";
+    }
+  });
 });
 
-markdown += "\n```";
+markdown += "```\n";
 
 fs.writeFileSync("diff.md", markdown, "utf8");

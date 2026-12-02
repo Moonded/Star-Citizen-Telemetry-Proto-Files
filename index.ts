@@ -50,4 +50,5 @@ diff.forEach((part) => {
 
 markdown += "```\n";
 
-fs.writeFileSync("diff.md", markdown, "utf8");
+fs.writeFileSync(`./diff/diff-v${data[0]?.version}-v${data[1]?.version}.md`, markdown, "utf8");
+fs.writeFileSync("./diff/diff-latest.md", markdown, "utf8");

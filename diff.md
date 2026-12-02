@@ -1,4 +1,5 @@
-```diffsyntax = "proto3";
+```diff
+syntax = "proto3";
 package sc.game.telemetry.v1;
 
 // ---- Star Citizen game telemetry gRPC schema ----

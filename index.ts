@@ -33,7 +33,7 @@ data.sort(compare);
 
 const diff = diffChars(data[0]!.filedata, data[1]!.filedata);
 
-let markdown = "```diff";
+let markdown = "```diff\n";
 
 diff.forEach((part) => {
   if (part.added) {

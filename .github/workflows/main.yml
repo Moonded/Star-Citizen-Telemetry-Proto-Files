@@ -3,6 +3,7 @@ jobs:
   my-job:
     name: my-job
     runs-on: ubuntu-latest
+    on: push
     steps:
       # ...
       - uses: actions/checkout@v4

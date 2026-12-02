@@ -10,8 +10,8 @@ const data = protoFiles.map((file) => {
 });
 
 function compare(v1: any, v2: any) {
-  let [major1, minor1, patch1] = v1.version.split(".").slice(0, -6).map(Number);
-  let [major2, minor2, patch2] = v2.version.split(".").slice(0, -6).map(Number);
+  let [major1, minor1, patch1] = v1.version.split(".").map(Number);
+  let [major2, minor2, patch2] = v2.version.split(".").map(Number);
   if (major1 > major2) {
     return -1;
   } else if (major2 > major1) {

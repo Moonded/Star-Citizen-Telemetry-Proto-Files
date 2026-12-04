@@ -3,33 +3,16 @@ import { diffLines } from "diff";
 
 const protoFiles = fs.readdirSync("./proto");
 
-const data = protoFiles.map((file) => {
-  const version = file.replace("sc_telemetry_", "").replace(".proto", "");
-  const filedata = fs.readFileSync(`./proto/${file}`, { encoding: "utf8", flag: "r" });
-  return { version, filedata };
-});
+const data = protoFiles
+  .map((file) => {
+    const version = file.replace("sc_telemetry_", "").replace(".proto", "");
+    const filedata = fs.readFileSync(`./proto/${file}`, { encoding: "utf8", flag: "r" });
+    return { version, filedata };
+  })
+  .sort()
+  .reverse();
 
-function compare(v1: any, v2: any) {
-  let [major1, minor1, patch1] = v1.version.split(".").map(Number);
-  let [major2, minor2, patch2] = v2.version.split(".").map(Number);
-  if (major1 > major2) {
-    return -1;
-  } else if (major2 > major1) {
-    return 1;
-  } else if (minor1 > minor2) {
-    return -1;
-  } else if (minor2 > minor1) {
-    return 1;
-  } else if (patch1 > patch2) {
-    return -1;
-  } else if (patch2 > patch1) {
-    return 1;
-  } else {
-    return 0;
-  }
-}
-
-data.sort(compare);
+console.log(data.map((i) => i.version));
 
 const diff = diffLines(data[0]!.filedata, data[1]!.filedata);
 

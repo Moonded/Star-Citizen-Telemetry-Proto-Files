@@ -9,8 +9,8 @@
  // What it is: the protobuf schema of the game's telemetry gRPC API (GameTelemetryService),
  // including the telemetry frame messages it streams.
  //
--// Compatible with: StarCitizen.exe file version 5.0.204.60236 (PTU).
-+// Compatible with: StarCitizen.exe file version 5.0.204.47090 (PTU).
+-// Compatible with: StarCitizen.exe file version 5.0.205.6879 (PTU).
++// Compatible with: StarCitizen.exe file version 5.0.204.60236 (PTU).
  // Other game versions may add, remove or change fields.
  //
  // Source: reconstructed from the descriptors embedded in StarCitizen.exe:

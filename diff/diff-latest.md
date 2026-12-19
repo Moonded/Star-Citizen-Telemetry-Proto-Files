@@ -10,7 +10,7 @@
  // including the telemetry frame messages it streams.
  //
 -// Compatible with: StarCitizen.exe file version 5.0.205.6879 (PTU).
-+// Compatible with: StarCitizen.exe file version 5.0.205.26720 (PTU).
++// Compatible with: StarCitizen.exe file version 5.0.205.33738 (LIVE).
  // Other game versions may add, remove or change fields.
  //
  // Source: reconstructed from the descriptors embedded in StarCitizen.exe:
